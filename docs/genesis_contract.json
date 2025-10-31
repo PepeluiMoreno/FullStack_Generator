@@ -1,0 +1,76 @@
+{
+  "project": "FullStack_Generator",
+  "version": "1.0.0",
+  "generated_at": "2025-10-31T17:34:22.711018Z",
+  "entities": [
+    {
+      "name": "Parent",
+      "fields": [
+        {
+          "name": "id",
+          "type": "id"
+        },
+        {
+          "name": "name",
+          "type": "string",
+          "required": true
+        }
+      ]
+    },
+    {
+      "name": "Child",
+      "fields": [
+        {
+          "name": "id",
+          "type": "id"
+        },
+        {
+          "name": "parent_id",
+          "type": "integer",
+          "required": true
+        },
+        {
+          "name": "start_date",
+          "type": "date"
+        },
+        {
+          "name": "end_date",
+          "type": "date"
+        }
+      ]
+    }
+  ],
+  "relations": [
+    {
+      "kind": "oneToMany",
+      "source": "Parent",
+      "target": "Child",
+      "fk": "parent_id"
+    },
+    {
+      "kind": "manyToOne",
+      "source": "Child",
+      "target": "Parent",
+      "fk": "parent_id"
+    }
+  ],
+  "constraints": [
+    {
+      "kind": "unique",
+      "entity": "Parent",
+      "fields": [
+        "name"
+      ]
+    }
+  ],
+  "rules": [
+    {
+      "type": "range",
+      "entity": "Child",
+      "field": "start_date",
+      "lte_field": "end_date",
+      "message": "La fecha de término no puede ser anterior a la de inicio",
+      "severity": "BLOCK"
+    }
+  ]
+}
